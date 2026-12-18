@@ -92,6 +92,35 @@ function ride(id,lines,pins){
 ride('m1',[[ROUTE.friday[0],'#9b3b2e',6],[ROUTE.friday[1],'#1f5fa8',3]],[...PINS.fridaySee,...PINS.fridayStops]);
 ride('m2',[[ROUTE.loop,'#6b3fa0',4],[ROUTE.saturday[0],'#9b3b2e',6],[ROUTE.saturday[1],'#1f5fa8',3]],[...PINS.loopStops,...PINS.saturdaySee,...PINS.saturdayStops]);
 ''' % pins
+
+# Travel atlas card: every stop, plus the road routes thinned out (about 50 ft) so the atlas stays light.
+def thin(pts, tol=0.00015):
+    keep, todo = {0, len(pts) - 1}, [(0, len(pts) - 1)]
+    while todo:
+        a, b = todo.pop()
+        (y0, x0), (y1, x1) = pts[a], pts[b]
+        dy, dx = y1 - y0, (x1 - x0) * .835
+        n = dy * dy + dx * dx
+        far, at = 0, None
+        for i in range(a + 1, b):
+            py, px = pts[i][0] - y0, (pts[i][1] - x0) * .835
+            u = max(0, min(1, (py * dy + px * dx) / n)) if n else 0
+            q = ((py - u * dy) ** 2 + (px - u * dx) ** 2) ** .5
+            if q > far: far, at = q, i
+        if far > tol:
+            keep.add(at); todo += [(a, at), (at, b)]
+    return " ".join("%.5f,%.5f" % tuple(pts[i]) for i in sorted(keep))
+
+main = [s for s in card["stops"] if not s.get("small")]
+near = lambda s: any(abs(s["at"][0] - m["lat"]) < .002 and abs(s["at"][1] - m["lng"]) < .002 for m in main)
+card["stops"] = main + [{"name": s["name"], "country": "United States", "lat": s["at"][0], "lng": s["at"][1], "small": True}
+                        for v in T.values() for s in v if not near(s)]
+card["paths"] = [{"name": n, "line": thin(p)} for n, p in (
+    ("Friday, morning", R["friday"][0]), ("Friday, afternoon", R["friday"][1]),
+    ("Saturday, outbound", R["saturday"][0]), ("Saturday, return", R["saturday"][1]),
+    ("Saturday option, the triangle", R["loop"]))]
+(here / "trip.json").write_text(json.dumps(card, indent=2, ensure_ascii=False) + "\n")
+
 d = e(card["summary"])
 page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
