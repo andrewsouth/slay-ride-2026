@@ -1,0 +1,56 @@
+{
+  "slug": "slay-ride-2026",
+  "title": "Slay Ride IV",
+  "summary": "A two-day December motorcycle ride out of the Phoenix East Valley: Saguaro Lake and the Apache Trail to Tortilla Flat on Friday, then US-60 through the Queen Creek Tunnel to Superior on Saturday, with a 92-mile copper country loop for anyone who wants more.",
+  "status": "booked",
+  "type": "personal",
+  "themes": [
+    "motorcycle",
+    "desert",
+    "road trip",
+    "ghost towns",
+    "mining history"
+  ],
+  "when": "",
+  "start": "2026-12-18",
+  "end": "2026-12-19",
+  "group": "A small group of riders",
+  "stops": [
+    {
+      "name": "Gilbert, Arizona",
+      "country": "United States",
+      "lat": 33.3528,
+      "lng": -111.789
+    },
+    {
+      "name": "Saguaro Lake",
+      "country": "United States",
+      "lat": 33.5748,
+      "lng": -111.5383
+    },
+    {
+      "name": "Tortilla Flat",
+      "country": "United States",
+      "lat": 33.5269,
+      "lng": -111.3895
+    },
+    {
+      "name": "Superior",
+      "country": "United States",
+      "lat": 33.2936,
+      "lng": -111.0973
+    },
+    {
+      "name": "Pinto Valley",
+      "country": "United States",
+      "lat": 33.3675,
+      "lng": -110.9403
+    }
+  ],
+  "route": false,
+  "cover": "images/dutchman.jpg",
+  "cover_caption": "The Superstition Mountains from Lost Dutchman State Park, by dconvertini (CC BY-SA 2.0)",
+  "site": "https://andrewsouth.github.io/slay-ride-2026/",
+  "visibility": "public",
+  "notes": "Built Dec 18, 2026 from the private ride maps in My Drive/Personal/Slay Ride IV. Card for the travel atlas: run ./travel add ../slay-ride-2026 from the travel repo once the site is live."
+}

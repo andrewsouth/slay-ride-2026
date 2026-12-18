@@ -1,0 +1,364 @@
+{
+ "fridayStops": [
+  {
+   "n": "1",
+   "name": "Saguaro Lake",
+   "where": "Stretch stop",
+   "text": "Cliffs, saguaros, and a marina at the end of the Bush Highway. The lake comes up fast after miles of open desert.",
+   "at": [
+    33.5748,
+    -111.5383
+   ],
+   "photo": "marina",
+   "kind": "stop"
+  },
+  {
+   "n": "2",
+   "name": "Ellsworth and Brown",
+   "where": "Fuel stop",
+   "text": "The last gas on this route before Tortilla Flat, so fill up here.",
+   "at": [
+    33.4369,
+    -111.6316
+   ],
+   "photo": "usery",
+   "kind": "stop",
+   "cap": "Usery Mountains and Four Peaks, nearby"
+  },
+  {
+   "n": "3",
+   "name": "Tortilla Flat",
+   "where": "Lunch",
+   "text": "An old stagecoach stop with a saloon, a country store, and prickly pear gelato. There is no gas.",
+   "at": [
+    33.5269,
+    -111.3895
+   ],
+   "photo": "tortilla",
+   "kind": "stop"
+  },
+  {
+   "n": "4",
+   "name": "End of the pavement",
+   "where": "Turnaround",
+   "text": "The Apache Trail climbs past Tortilla Flat with big canyon views, then turns to dirt. Turn around when you see the pavement end.",
+   "at": [
+    33.5377,
+    -111.3251
+   ],
+   "photo": "apachetrail",
+   "kind": "stop",
+   "cap": "Near Fish Creek Hill, farther up the trail"
+  },
+  {
+   "n": "5",
+   "name": "Lost Dutchman State Park",
+   "where": "Short walk",
+   "text": "Right under the Superstition Mountains. The best photo stop of the day.",
+   "at": [
+    33.4628,
+    -111.4811
+   ],
+   "photo": "dutchman",
+   "kind": "stop"
+  },
+  {
+   "n": "6",
+   "name": "Red Mountain Park",
+   "where": "Stretch stop",
+   "text": "A lake, shade, and two free disc golf courses.",
+   "at": [
+    33.4364,
+    -111.665
+   ],
+   "photo": null,
+   "kind": "stop"
+  },
+  {
+   "n": "7",
+   "name": "The domes on Brown Road",
+   "where": "Last stop",
+   "text": "A church built from three connected monolithic domes, each listed as 150 feet across.",
+   "at": [
+    33.439,
+    -111.7554
+   ],
+   "photo": null,
+   "kind": "stop"
+  }
+ ],
+ "fridaySee": [
+  {
+   "n": "A",
+   "name": "Commemorative Air Force Museum",
+   "where": "Ride by",
+   "text": "Warplanes at Falcon Field, home of the B-17 \"Sentimental Journey.\"",
+   "at": [
+    33.4527,
+    -111.7372
+   ],
+   "photo": "b17",
+   "kind": "see"
+  },
+  {
+   "n": "B",
+   "name": "Salt River",
+   "where": "Ride by",
+   "text": "The Bush Highway follows the river. Wild horses are sometimes seen along it.",
+   "at": [
+    33.5335,
+    -111.67
+   ],
+   "photo": "saltriver",
+   "kind": "see"
+  },
+  {
+   "n": "C",
+   "name": "The giant PHOENIX sign",
+   "where": "Ride by",
+   "text": "Huge letters and an arrow on the side of Usery Mountain, made to guide pilots.",
+   "at": [
+    33.492,
+    -111.6295
+   ],
+   "photo": "phoenix",
+   "kind": "see"
+  },
+  {
+   "n": "D",
+   "name": "Superstition Mountain Museum",
+   "where": "Ride by",
+   "text": "Old movie-set buildings on the Apache Trail, including the Elvis Memorial Chapel.",
+   "at": [
+    33.4468,
+    -111.5018
+   ],
+   "photo": "museumelvis",
+   "kind": "see"
+  },
+  {
+   "n": "E",
+   "name": "Goldfield Ghost Town",
+   "where": "Ride by",
+   "text": "A rebuilt 1890s mining town. The parking lot looks like dirt from above.",
+   "at": [
+    33.457,
+    -111.491
+   ],
+   "photo": "goldfield",
+   "kind": "see"
+  },
+  {
+   "n": "F",
+   "name": "Mormon Flat Bridge",
+   "where": "One lane",
+   "text": "The first of two one-lane bridges at Canyon Lake. Ride single file.",
+   "at": [
+    33.5389,
+    -111.4434
+   ],
+   "photo": "bridge1",
+   "kind": "see"
+  },
+  {
+   "n": "G",
+   "name": "Boulder Creek Bridge",
+   "where": "One lane",
+   "text": "The second one, opened in 1937. Ride single file.",
+   "at": [
+    33.5336,
+    -111.4238
+   ],
+   "photo": "bridge2",
+   "kind": "see"
+  }
+ ],
+ "saturdayStops": [
+  {
+   "n": "1",
+   "name": "Gold Canyon",
+   "where": "Fuel stop",
+   "text": "Fill up and stretch before the climb, with the Superstitions behind you.",
+   "at": [
+    33.3581,
+    -111.4674
+   ],
+   "photo": "goldcanyon",
+   "kind": "stop",
+   "cap": "Superstition foothills at Gold Canyon"
+  },
+  {
+   "n": "2",
+   "name": "World's Smallest Museum",
+   "where": "Superior",
+   "text": "A free roadside museum about the size of a garden shed. Call ahead for hours.",
+   "at": [
+    33.2856,
+    -111.1143
+   ],
+   "photo": "smallest",
+   "kind": "stop"
+  },
+  {
+   "n": "3",
+   "name": "Pinto Valley turnaround",
+   "where": "Turnaround",
+   "text": "A paved mine road near the top of US-60. Watch for mine trucks and loose gravel at the edges.",
+   "at": [
+    33.3675,
+    -110.9403
+   ],
+   "photo": null,
+   "kind": "stop"
+  },
+  {
+   "n": "4",
+   "name": "Superior",
+   "where": "Sack lunch",
+   "text": "An old mining town under the Apache Leap cliffs. Eat by Besich Park on Main Street.",
+   "at": [
+    33.2936,
+    -111.0973
+   ],
+   "photo": "superior",
+   "kind": "stop"
+  }
+ ],
+ "saturdaySee": [
+  {
+   "n": "A",
+   "name": "Superstition Mountains",
+   "where": "Ride by",
+   "text": "Big views to the east along Superstition Boulevard.",
+   "at": [
+    33.415,
+    -111.495
+   ],
+   "photo": "superstitions",
+   "kind": "see"
+  },
+  {
+   "n": "B",
+   "name": "Boyce Thompson Arboretum",
+   "where": "Ride by",
+   "text": "A desert garden beside US-60, with restrooms if someone needs a break.",
+   "at": [
+    33.2809,
+    -111.1582
+   ],
+   "photo": "arboretum",
+   "kind": "see"
+  },
+  {
+   "n": "C",
+   "name": "Queen Creek Tunnel",
+   "where": "The main event",
+   "text": "US-60 disappears into the cliff above Superior. Lights on, sunglasses up.",
+   "at": [
+    33.3043,
+    -111.0835
+   ],
+   "photo": "tunnel",
+   "kind": "see"
+  },
+  {
+   "n": "D",
+   "name": "Devil's Canyon",
+   "where": "Ride by",
+   "text": "The road winds through towers of rock. Shown here after a rare snow.",
+   "at": [
+    33.3254,
+    -111.0325
+   ],
+   "photo": "devils",
+   "kind": "see"
+  },
+  {
+   "n": "E",
+   "name": "Mesa Temple lights",
+   "where": "Evening",
+   "text": "The Christmas lights on the temple grounds are a good end to the weekend.",
+   "at": [
+    33.4152,
+    -111.8236
+   ],
+   "photo": "temple",
+   "kind": "see"
+  }
+ ],
+ "loopStops": [
+  {
+   "n": "a",
+   "name": "Ray Mine",
+   "where": "AZ 177",
+   "text": "A huge open-pit copper mine beside the highway.",
+   "at": [
+    33.1809,
+    -111.0096
+   ],
+   "photo": "ray",
+   "kind": "loop"
+  },
+  {
+   "n": "b",
+   "name": "Kearny",
+   "where": "AZ 177",
+   "text": "A copper railroad town with gas, food, and an old caboose in the park.",
+   "at": [
+    33.0589,
+    -110.9058
+   ],
+   "photo": "kearny",
+   "kind": "loop"
+  },
+  {
+   "n": "c",
+   "name": "Winkelman",
+   "where": "Fuel stop",
+   "text": "Turn north onto AZ 77. The last mapped gas before Globe.",
+   "at": [
+    32.9876,
+    -110.7701
+   ],
+   "photo": "smelter",
+   "kind": "loop",
+   "cap": "The smelter stack in nearby Hayden"
+  },
+  {
+   "n": "d",
+   "name": "El Capitan Pass",
+   "where": "High point",
+   "text": "Picnic shelters and a wide desert view, near 5,000 feet. Parts of the pullout are gravel.",
+   "at": [
+    33.2634,
+    -110.7721
+   ],
+   "photo": "elcapitan",
+   "kind": "loop"
+  },
+  {
+   "n": "e",
+   "name": "Globe",
+   "where": "Lunch",
+   "text": "Historic Broad Street, in an old copper town.",
+   "at": [
+    33.4062,
+    -110.7928
+   ],
+   "photo": "globe",
+   "kind": "loop"
+  },
+  {
+   "n": "f",
+   "name": "Miami",
+   "where": "Ride by",
+   "text": "Another mining town, with antique shops and an old soda fountain.",
+   "at": [
+    33.3991,
+    -110.871
+   ],
+   "photo": "miami",
+   "kind": "loop"
+  }
+ ]
+}

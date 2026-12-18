@@ -1,0 +1,210 @@
+[
+ {
+  "name": "marina",
+  "label": "Saguaro Lake",
+  "artist": "2candle",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Saguaro_Lake-Arizona-and_marina.jpg",
+  "w": 960
+ },
+ {
+  "name": "phoenix",
+  "label": "PHOENIX sign",
+  "artist": "Xnatedawgx",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PHOENIX_sign,_Usery_Mountains.jpg",
+  "w": 640
+ },
+ {
+  "name": "saltriver",
+  "label": "Salt River",
+  "artist": "Z Glyph",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rock_Islands,_Lower_Salt_River,_January_2013_-_panoramio.jpg",
+  "w": 960
+ },
+ {
+  "name": "b17",
+  "label": "B-17 at Falcon Field",
+  "artist": "MontgomeryBryant",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vintage_aircraft_145-033.jpg",
+  "w": 960
+ },
+ {
+  "name": "goldfield",
+  "label": "Goldfield",
+  "artist": "Bernard Gagnon",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Goldfield_Ghost_Town_01.jpg",
+  "w": 960
+ },
+ {
+  "name": "dutchman",
+  "label": "Lost Dutchman (cover)",
+  "artist": "dconvertini",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lost_Dutchman_State_Park,_Arizona,_USA_5-2024_10.jpg",
+  "w": 1600
+ },
+ {
+  "name": "bridge1",
+  "label": "Mormon Flat Bridge",
+  "artist": "Alan Stark",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Canyon_Lake_Bridge_(4468815810).jpg",
+  "w": 960
+ },
+ {
+  "name": "bridge2",
+  "label": "Boulder Creek Bridge",
+  "artist": "Beyond My Ken",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2021_Boulder_Creek_Bridge_on_the_Apache_Trail_at_Canyon_Lake.jpg",
+  "w": 960
+ },
+ {
+  "name": "tortilla",
+  "label": "Tortilla Flat",
+  "artist": "Beyond My Ken",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2021_Tortilla_Flat_Country_Store_and_Saloon_from_northeast.jpg",
+  "w": 960
+ },
+ {
+  "name": "museumelvis",
+  "label": "Superstition Mountain Museum",
+  "artist": "Beyond My Ken",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2021_Elvis_Memorial_Chapel_at_the_Superstition_Mountain_Museum.jpg",
+  "w": 960
+ },
+ {
+  "name": "smallest",
+  "label": "World's Smallest Museum",
+  "artist": "Scotwriter21",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Superior_SW01.jpg",
+  "w": 960
+ },
+ {
+  "name": "superior",
+  "label": "Superior",
+  "artist": "Scotwriter21",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:329_Main_Street,_looking_east,_Superior_SW02.jpg",
+  "w": 960
+ },
+ {
+  "name": "devils",
+  "label": "Devil's Canyon",
+  "artist": "Alan Stark",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Snow_in_Devil%27s_Canyon_(6827986650).jpg",
+  "w": 960
+ },
+ {
+  "name": "arboretum",
+  "label": "Boyce Thompson Arboretum",
+  "artist": "Chris English",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2014,_Desert_Landscaping_-_panoramio.jpg",
+  "w": 960
+ },
+ {
+  "name": "tunnel",
+  "label": "Queen Creek Tunnel",
+  "artist": "Beyond My Ken",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2021_U.S._Route_60,_Queen_Creek_Tunnel,_west_portal,_close.jpg",
+  "w": 1600
+ },
+ {
+  "name": "superstitions",
+  "label": "Superstition Mountains",
+  "artist": "CWanamaker",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Snow_Covered_Superstition_Mountains_-_panoramio.jpg",
+  "w": 960
+ },
+ {
+  "name": "temple",
+  "label": "Mesa Arizona Temple",
+  "artist": "Robertbody",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mesa_Arizona_Temple_%E2%80%94_The_Church_of_Jesus_Christ_of_Latter-day_Saints_(christmas_lights)_%E2%80%94_2008-12-26at_night.jpg",
+  "w": 750
+ },
+ {
+  "name": "ray",
+  "label": "Ray Mine",
+  "artist": "kallahar",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ray_Mine_-_panoramio.jpg",
+  "w": 960
+ },
+ {
+  "name": "kearny",
+  "label": "Kearny",
+  "artist": "Marine 69-71",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kearny-The_Jake_Jacobson_Caboose-1930.jpg",
+  "w": 960
+ },
+ {
+  "name": "elcapitan",
+  "label": "El Capitan Pass",
+  "artist": "Denver Gingerich",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:El_Capitan_Pass_2.jpg",
+  "w": 960
+ },
+ {
+  "name": "globe",
+  "label": "Globe",
+  "artist": "Steven C. Price",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Globe-Historic-District.jpg",
+  "w": 960
+ },
+ {
+  "name": "miami",
+  "label": "Miami",
+  "artist": "Katelina88",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sullivan_St._(Miami,_AZ).jpg",
+  "w": 960
+ },
+ {
+  "name": "usery",
+  "label": "Usery Mountains",
+  "artist": "FSXIV",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Usery_and_4_Peaks_-_panoramio.jpg",
+  "w": 960
+ },
+ {
+  "name": "apachetrail",
+  "label": "Apache Trail",
+  "artist": "Nicholas Hartmann",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2016_Arizona_Apache_Trail_01.jpg",
+  "w": 960
+ },
+ {
+  "name": "goldcanyon",
+  "label": "Gold Canyon",
+  "artist": "CWanamaker",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Houses_in_the_Superstition_Foothills_-_panoramio.jpg",
+  "w": 960
+ },
+ {
+  "name": "smelter",
+  "label": "Hayden smelter",
+  "artist": "Alan Stark",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hayden_Smelter_From_a_Distance_(3826053773).jpg",
+  "w": 960
+ }
+]

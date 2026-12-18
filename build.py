@@ -1,0 +1,81 @@
+"""Build index.html from data/trip.json, images/credits.json and map/route.js.  Run:  python3 build.py"""
+import html, json, pathlib, re
+here = pathlib.Path(__file__).parent
+T = json.loads((here / "data/trip.json").read_text())
+C = {c["name"]: c for c in json.loads((here / "images/credits.json").read_text())}
+card = json.loads((here / "trip.json").read_text())
+e = html.escape
+used = ["dutchman", "tunnel"]
+
+def stop(s):
+    if s["photo"]:
+        used.append(s["photo"])
+        assert (here / "images" / (s["photo"] + ".jpg")).exists(), s["photo"]
+    num = f'<span class="num {s["kind"]}">{s["n"]}</span>'
+    text = f'<span class="where">{e(s["where"])}</span><h3>{e(s["name"])}</h3><p>{e(s["text"])}</p>'
+    cap = f'<figcaption>{e(s["cap"])}</figcaption>' if s.get("cap") else ""
+    if s["photo"]:
+        return (f'<article class="stop"><figure><img loading="lazy" src="images/{s["photo"]}.jpg" alt="{e(s.get("cap") or C[s["photo"]]["label"])}">{num}{cap}</figure>'
+                f'<div class="tx">{text}</div></article>')
+    return f'<article class="stop plain"><div class="tx">{num}<div>{text}</div></div></article>'
+
+def grid(key): return '<div class="stops">' + "".join(map(stop, T[key])) + "</div>"
+def glance(*rows): return '<div class="glance">' + "".join(f"<div><span>{a}</span><b>{b}</b><small>{c}</small></div>" for a, b, c in rows) + "</div>"
+def head(id, kicker, title): return f'<section id="{id}"><div class="col"><div class="sh"><span class="kicker">{kicker}</span><h2>{title}</h2></div>'
+
+body = f'''<nav class="sitenav" aria-label="Page"><div class="in"><a class="brand" href="#top">Slay Ride IV</a><a class="pg" href="#friday">Friday</a><a class="pg" href="#saturday">Saturday</a><a class="pg" href="#triangle">Triangle</a><a class="pg" href="#tips">Tips</a></div></nav>
+<header class="cover" id="top"><div class="col"><p class="kicker">December 18 and 19, 2026 · Arizona</p><h1>Slay Ride IV<span>Two days of desert, canyons, and copper towns</span></h1>
+<p class="tagline">Saguaro Lake<b>·</b>Apache Trail<b>·</b>Queen Creek Tunnel<b>·</b>Superior</p></div><span class="credit-on">The Superstition Mountains</span></header>
+{head("friday", "Day 1", "Friday: Lakes and the Apache Trail")}
+<p class="lead">Out through Mesa to the Salt River and Saguaro Lake, over Usery Pass, then up the Apache Trail past Canyon Lake to Tortilla Flat and the end of the pavement.</p>
+{glance(("Distance","About 107 miles","Out and back from Gilbert"),("Time","All day","With long stops"),("Road","Paved","No freeways"))}
+<div class="lmap" id="m1" role="region" aria-label="Map of Friday's ride"></div>
+<div class="mapnote"><span><i></i>Morning</span><span><i class="b"></i>Afternoon</span><span>Tap a pin for details.</span></div>
+{grid("fridayStops")}<h3 class="sub">See along the way</h3>{grid("fridaySee")}</div></section>
+{head("saturday", "Day 2", "Saturday: Through the Mountain")}
+<p class="lead">East on US-60 to Superior, through the Queen Creek Tunnel, and up Devil's Canyon to the high country. Then turn around and ride it all again the other way.</p>
+{glance(("Distance","About 127 miles","Out and back from Gilbert"),("Time","About half a day","With stops"),("High point","About 4,620 ft","Near the top of US-60"))}
+<div class="lmap" id="m2" role="region" aria-label="Map of Saturday's ride and the triangle loop"></div>
+<div class="mapnote"><span><i></i>Outbound</span><span><i class="b"></i>Return</span><span><i class="p"></i>Triangle loop (optional)</span></div>
+{grid("saturdayStops")}<h3 class="sub">See along the way</h3>{grid("saturdaySee")}</div></section>
+{head("triangle", "Saturday option", "The copper country triangle")}
+<p class="lead">For a longer Saturday, leave the turnaround out and ride the triangle from Superior: south on AZ 177 to Winkelman, north on AZ 77 to Globe, and west on US-60 back through the tunnel.</p>
+{glance(("The loop","92 miles","Superior to Superior"),("Whole day","About 194 miles","From Gilbert and back"),("High point","About 4,960 ft","El Capitan Pass"))}
+{grid("loopStops")}</div></section>
+{head("tips", "Good to know", "Tips")}
+<ul class="tips"><li><strong>Fuel:</strong> there is no gas at Tortilla Flat. On the triangle, fill up in Winkelman.</li>
+<li><strong>One-lane bridges:</strong> there are two on the Apache Trail at Canyon Lake. Ride single file.</li>
+<li><strong>Layers:</strong> December mornings start cool, and the passes can be 15 degrees colder than the valley.</li>
+<li><strong>Canyon Lake:</strong> the recreation sites are closed until February 28, 2027. The road stays open.</li>
+<li><strong>Hours:</strong> small museums and cafes keep short hours, so call first.</li>
+<li><strong>Roads:</strong> check <a href="https://az511.gov">az511.gov</a> the morning you ride.</li></ul></div></section>
+<footer class="closing"><div class="col"><h2>Lights on, sunglasses up.</h2><p>The west end of the Queen Creek Tunnel on US-60, just above Superior.</p><div class="cta"><a href="https://andrewsouth.github.io/travel/">More trips</a></div></div></footer>
+'''
+credit = "; ".join(f'{e(C[n]["label"])}: <a href="{e(C[n]["page"])}">{e(C[n]["artist"])}</a>, {e(C[n]["license"])}' for n in dict.fromkeys(used))
+body += f'<div class="col credits">Photos from Wikimedia Commons, resized or cropped. {credit}. Map tiles by Esri and its data providers; routes from OpenStreetMap contributors. Route lines start at the edge of Gilbert.</div>'
+pins = json.dumps({k: [[s["n"], s["name"], s["text"], s["at"], s["kind"]] for s in v] for k, v in T.items()}, ensure_ascii=False).replace("<", "\\u003c")
+js = '''
+const PINS=%s;
+function ride(id,lines,pins){
+  const map=L.map(id,{scrollWheelZoom:false});
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Tiles &copy; Esri and its data providers'}).addTo(map);
+  const all=L.latLngBounds([]);
+  lines.forEach(([pts,color,w])=>{L.polyline(pts,{color:'#fff',weight:w+3,opacity:.8}).addTo(map);all.extend(L.polyline(pts,{color,weight:w}).addTo(map).getBounds())});
+  pins.forEach(([n,name,text,at,kind])=>{const h=document.createElement('div'),b=document.createElement('b');b.textContent=name;h.append(b,document.createElement('br'),text);
+    L.marker(at,{title:name,alt:name,zIndexOffset:kind==='stop'?500:0,icon:L.divIcon({className:'',iconSize:[26,26],html:'<div class="pin '+kind+'">'+n+'</div>'})}).addTo(map).bindPopup(h,{maxWidth:240});all.extend(at)});
+  map.fitBounds(all,{padding:[22,22]});
+}
+ride('m1',[[ROUTE.friday[0],'#9b3b2e',6],[ROUTE.friday[1],'#1f5fa8',3]],[...PINS.fridaySee,...PINS.fridayStops]);
+ride('m2',[[ROUTE.loop,'#6b3fa0',4],[ROUTE.saturday[0],'#9b3b2e',6],[ROUTE.saturday[1],'#1f5fa8',3]],[...PINS.loopStops,...PINS.saturdaySee,...PINS.saturdayStops]);
+''' % pins
+d = e(card["summary"])
+page = f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slay Ride IV</title><meta name="description" content="{d}"><meta property="og:title" content="Slay Ride IV"><meta property="og:description" content="{d}"><meta property="og:image" content="{card["site"]}images/dutchman.jpg"><meta property="og:url" content="{card["site"]}"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="lib/leaflet.css"><link rel="stylesheet" href="style.css"></head>
+<body>{body}<script src="lib/leaflet.js"></script><script src="map/route.js"></script><script>{js}</script></body></html>
+'''
+assert not re.search(r"\$\d", page), "no prices on this site"
+(here / "index.html").write_text(page)
+unused = set(C) - set(used)
+print("index.html", len(page) // 1024, "KB; unused photos:", unused or "none")
