@@ -23,7 +23,27 @@ def grid(key): return '<div class="stops">' + "".join(map(stop, T[key])) + "</di
 def glance(*rows): return '<div class="glance">' + "".join(f"<div><span>{a}</span><b>{b}</b><small>{c}</small></div>" for a, b, c in rows) + "</div>"
 def head(id, kicker, title): return f'<section id="{id}"><div class="col"><div class="sh"><span class="kicker">{kicker}</span><h2>{title}</h2></div>'
 
-body = f'''<nav class="sitenav" aria-label="Page"><div class="in"><a class="brand" href="#top">Slay Ride IV</a><a class="pg" href="#friday">Friday</a><a class="pg" href="#saturday">Saturday</a><a class="pg" href="#triangle">Triangle</a><a class="pg" href="#tips">Tips</a></div></nav>
+# Public GPX files for Gaia GPS: same trimmed lines as the maps, no times, names, or home address.
+R = json.loads((here / "map/route.js").read_text().split("=", 1)[1].rstrip().rstrip(";"))
+legs = json.loads((here / "data/triangle-legs.json").read_text())
+def gpx(fn, title, tracks, pins):
+    o = ['<?xml version="1.0" encoding="UTF-8"?>', '<gpx version="1.1" creator="Slay Ride IV" xmlns="http://www.topografix.com/GPX/1/1">', f"<metadata><name>{e(title)}</name></metadata>"]
+    for s in pins:
+        nm = ("SEE: " if s["kind"] == "see" or s["where"] == "Ride by" else "STOP: ") + s["name"]
+        tx = e(s["where"] + ". " + s["text"])
+        o.append(f'<wpt lat="{s["at"][0]}" lon="{s["at"][1]}"><name>{e(nm)}</name><cmt>{tx}</cmt><desc>{tx}</desc></wpt>')
+    for nm, pts in tracks:
+        o.append(f"<trk><name>{e(nm)}</name><trkseg>" + "".join(f'<trkpt lat="{a}" lon="{b}"/>' for a, b in pts) + "</trkseg></trk>")
+    (here / "gpx").mkdir(exist_ok=True)
+    (here / "gpx" / fn).write_text("\n".join(o + ["</gpx>"]) + "\n")
+gpx("slay-ride-friday.gpx", "Slay Ride IV - Friday", [("Friday 1 - Gilbert to Tortilla Flat", R["friday"][0]), ("Friday 2 - Tortilla Flat to Gilbert", R["friday"][1])], T["fridayStops"] + T["fridaySee"])
+gpx("slay-ride-saturday.gpx", "Slay Ride IV - Saturday", [("Saturday 1 - Gilbert to Pinto Valley", R["saturday"][0]), ("Saturday 2 - Pinto Valley to Gilbert", R["saturday"][1])], T["saturdayStops"] + T["saturdaySee"])
+gpx("slay-ride-saturday-triangle.gpx", "Slay Ride IV - Saturday Triangle", [("Triangle 1 - Gilbert to Superior", legs[0]), ("Triangle 2 - Superior, Winkelman, Globe", R["loop"]), ("Triangle 3 - Superior to Gilbert", legs[1])],
+    [s for s in T["saturdayStops"] if "turnaround" not in s["name"] and s["name"] != "Superior"] + T["saturdaySee"] + T["loopStops"])
+
+def dl(fn, label): return f'<p class="dl"><a href="gpx/{fn}" download>{label}<small>GPX for Gaia GPS</small></a></p>'
+
+body = f'''<nav class="sitenav" aria-label="Page"><div class="in"><a class="brand" href="#top">Slay Ride IV</a><a class="pg" href="#friday">Friday</a><a class="pg" href="#saturday">Saturday</a><a class="pg" href="#triangle">Triangle</a><a class="pg" href="#gaia">Gaia</a><a class="pg" href="#tips">Tips</a></div></nav>
 <header class="cover" id="top"><div class="col"><p class="kicker">December 18 and 19, 2026 · Arizona</p><h1>Slay Ride IV<span>Two days of desert, canyons, and copper towns</span></h1>
 <p class="tagline">Saguaro Lake<b>·</b>Apache Trail<b>·</b>Queen Creek Tunnel<b>·</b>Superior</p></div><span class="credit-on">The Superstition Mountains</span></header>
 {head("friday", "Day 1", "Friday: Lakes and the Apache Trail")}
@@ -31,17 +51,21 @@ body = f'''<nav class="sitenav" aria-label="Page"><div class="in"><a class="bran
 {glance(("Distance","About 107 miles","Out and back from Gilbert"),("Time","All day","With long stops"),("Road","Paved","No freeways"))}
 <div class="lmap" id="m1" role="region" aria-label="Map of Friday's ride"></div>
 <div class="mapnote"><span><i></i>Morning</span><span><i class="b"></i>Afternoon</span><span>Tap a pin for details.</span></div>
-{grid("fridayStops")}<h3 class="sub">See along the way</h3>{grid("fridaySee")}</div></section>
+{dl("slay-ride-friday.gpx","Download Friday's route")}{grid("fridayStops")}<h3 class="sub">See along the way</h3>{grid("fridaySee")}</div></section>
 {head("saturday", "Day 2", "Saturday: Through the Mountain")}
 <p class="lead">East on US-60 to Superior, through the Queen Creek Tunnel, and up Devil's Canyon to the high country. Then turn around and ride it all again the other way.</p>
 {glance(("Distance","About 127 miles","Out and back from Gilbert"),("Time","About half a day","With stops"),("High point","About 4,620 ft","Near the top of US-60"))}
 <div class="lmap" id="m2" role="region" aria-label="Map of Saturday's ride and the triangle loop"></div>
 <div class="mapnote"><span><i></i>Outbound</span><span><i class="b"></i>Return</span><span><i class="p"></i>Triangle loop (optional)</span></div>
-{grid("saturdayStops")}<h3 class="sub">See along the way</h3>{grid("saturdaySee")}</div></section>
+{dl("slay-ride-saturday.gpx","Download Saturday's route")}{grid("saturdayStops")}<h3 class="sub">See along the way</h3>{grid("saturdaySee")}</div></section>
 {head("triangle", "Saturday option", "The copper country triangle")}
 <p class="lead">For a longer Saturday, leave the turnaround out and ride the triangle from Superior: south on AZ 177 to Winkelman, north on AZ 77 to Globe, and west on US-60 back through the tunnel.</p>
 {glance(("The loop","92 miles","Superior to Superior"),("Whole day","About 194 miles","From Gilbert and back"),("High point","About 4,960 ft","El Capitan Pass"))}
-{grid("loopStops")}</div></section>
+{dl("slay-ride-saturday-triangle.gpx","Download the triangle route")}{grid("loopStops")}</div></section>
+{head("gaia", "Follow along", "Load the route in Gaia GPS")}
+{dl("slay-ride-friday.gpx","Friday")}{dl("slay-ride-saturday.gpx","Saturday")}{dl("slay-ride-saturday-triangle.gpx","Saturday with the triangle")}
+<ol class="tips"><li>On your iPhone, tap a file above and choose <strong>Download</strong>.</li><li>Open the <strong>Files</strong> app, then Downloads. Press and hold the file, tap <strong>Share</strong>, and choose <strong>Gaia GPS</strong>.</li><li>While you have Wi-Fi, download the maps along the route for offline use.</li><li>Show one ride at a time, and follow the tracks in number order.</li></ol>
+<p class="lead">Follow the line on the map. Turning it into a turn-by-turn route could send you onto the freeway. The tracks start and end at the edge of Gilbert, so you'll need your own way to the first point.</p></div></section>
 {head("tips", "Good to know", "Tips")}
 <ul class="tips"><li><strong>Fuel:</strong> there is no gas at Tortilla Flat. On the triangle, fill up in Winkelman.</li>
 <li><strong>One-lane bridges:</strong> there are two on the Apache Trail at Canyon Lake. Ride single file.</li>

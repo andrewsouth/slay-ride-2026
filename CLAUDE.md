@@ -7,3 +7,4 @@ Trip page for Slay Ride IV, a two-day motorcycle ride near Phoenix (Dec 18 and 1
 - Photos must be openly licensed (Wikimedia Commons) and listed in `images/credits.json`. The private maps use some photos with no public license; don't copy those here.
 - Private maps (with times, address, and all photos) and the Gaia GPX files are in `My Drive/Personal/Slay Ride IV/`. Don't publish them.
 - `trip.json` is the travel atlas card: run `./travel add ../slay-ride-2026` from `../travel` once the site is live.
+- `gpx/` holds the public Gaia files, written by `build.py` from `map/route.js`, `data/triangle-legs.json` and `data/trip.json` (trimmed, no times). Never replace them with the private Gaia files from Drive.
