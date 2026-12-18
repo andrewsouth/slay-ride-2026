@@ -100,3 +100,5 @@ h3.sub{font-size:1.2rem;color:var(--ink);margin:30px 0 14px}
 a{color:var(--ink)}
 .dl{display:inline-block;margin:0 10px 20px 0}.dl a{display:inline-flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:10px 16px;border-radius:4px;background:#18263a;color:#fff;font-weight:bold;font-size:.9rem;text-decoration:none}.dl a:hover{background:#2b4160}.dl small{font-weight:normal;color:#c9d0d8}
 @media (max-width:600px){.sitenav .in{gap:2px 14px}}
+.stop p.more{margin-top:8px;font-size:.85rem}.more a{color:var(--gold);font-weight:bold}
+.leaflet-popup-content a{color:#1f5fa8}

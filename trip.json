@@ -20,206 +20,296 @@
       "name": "Gilbert, Arizona",
       "country": "United States",
       "lat": 33.3528,
-      "lng": -111.789
+      "lng": -111.789,
+      "info": "Both rides start and finish here.",
+      "url": "https://www.discovergilbert.com/",
+      "link": "Discover Gilbert"
     },
     {
       "name": "Saguaro Lake",
       "country": "United States",
       "lat": 33.5748,
-      "lng": -111.5383
+      "lng": -111.5383,
+      "info": "Cliffs, saguaros, and a marina at the end of the Bush Highway. The lake comes up fast after miles of open desert.",
+      "url": "https://www.fs.usda.gov/r03/tonto/recreation/saguaro-lake",
+      "link": "U.S. Forest Service"
     },
     {
       "name": "Tortilla Flat",
       "country": "United States",
       "lat": 33.5269,
-      "lng": -111.3895
+      "lng": -111.3895,
+      "info": "An old stagecoach stop with a saloon, a country store, and prickly pear gelato. There is no gas.",
+      "url": "https://www.tortillaflataz.com/",
+      "link": "Official website"
     },
     {
       "name": "Superior",
       "country": "United States",
       "lat": 33.2936,
-      "lng": -111.0973
+      "lng": -111.0973,
+      "info": "An old mining town under the Apache Leap cliffs. Eat by Besich Park on Main Street.",
+      "url": "https://superiorarizonachamber.org/",
+      "link": "Superior Chamber of Commerce"
     },
     {
       "name": "Pinto Valley",
       "country": "United States",
       "lat": 33.3675,
-      "lng": -110.9403
+      "lng": -110.9403,
+      "info": "A paved mine road near the top of US-60. Watch for mine trucks and loose gravel at the edges.",
+      "url": "https://capstonecopper.com/operations/pinto-valley/",
+      "link": "The mine, from Capstone Copper"
     },
     {
       "name": "Ellsworth and Brown",
       "country": "United States",
       "lat": 33.4369,
       "lng": -111.6316,
-      "small": true
+      "small": true,
+      "info": "The last gas on this route before Tortilla Flat, so fill up here.",
+      "url": "https://www.maricopacountyparks.net/park-locator/usery-mountain-regional-park/",
+      "link": "Usery Mountain park, nearby"
     },
     {
       "name": "End of the pavement",
       "country": "United States",
       "lat": 33.5377,
       "lng": -111.3251,
-      "small": true
+      "small": true,
+      "info": "The Apache Trail climbs past Tortilla Flat with big canyon views, then turns to dirt. Turn around when you see the pavement end.",
+      "url": "https://en.wikipedia.org/wiki/Apache_Trail",
+      "link": "Apache Trail on Wikipedia"
     },
     {
       "name": "Lost Dutchman State Park",
       "country": "United States",
       "lat": 33.4628,
       "lng": -111.4811,
-      "small": true
+      "small": true,
+      "info": "Right under the Superstition Mountains. The best photo stop of the day.",
+      "url": "https://azstateparks.com/lost-dutchman",
+      "link": "Official website"
     },
     {
       "name": "Red Mountain Park",
       "country": "United States",
       "lat": 33.4364,
       "lng": -111.665,
-      "small": true
+      "small": true,
+      "info": "A lake, shade, and two free disc golf courses.",
+      "url": "https://www.mesaaz.gov/Activities-Culture/Parks-Recreation-and-Community-Facilities/Parks-Facilities/Red-Mountain-Park",
+      "link": "City of Mesa"
     },
     {
       "name": "The domes on Brown Road",
       "country": "United States",
       "lat": 33.439,
       "lng": -111.7554,
-      "small": true
+      "small": true,
+      "info": "A church built from three connected monolithic domes, each listed as 150 feet across.",
+      "url": "https://monolithicdome.com/living-word-bible-church",
+      "link": "Monolithic Dome Institute"
     },
     {
       "name": "Commemorative Air Force Museum",
       "country": "United States",
       "lat": 33.4527,
       "lng": -111.7372,
-      "small": true
+      "small": true,
+      "info": "Warplanes at Falcon Field, home of the B-17 \"Sentimental Journey.\"",
+      "url": "https://www.azcaf.org/",
+      "link": "Official website"
     },
     {
       "name": "Salt River",
       "country": "United States",
       "lat": 33.5335,
       "lng": -111.67,
-      "small": true
+      "small": true,
+      "info": "The Bush Highway follows the river. Wild horses are sometimes seen along it.",
+      "url": "https://www.fs.usda.gov/r03/tonto/recreation/mesa-ranger-district",
+      "link": "U.S. Forest Service"
     },
     {
       "name": "The giant PHOENIX sign",
       "country": "United States",
       "lat": 33.492,
       "lng": -111.6295,
-      "small": true
+      "small": true,
+      "info": "Huge letters and an arrow on the side of Usery Mountain, made to guide pilots.",
+      "url": "https://www.kjzz.org/2014-04-11/content-25464-did-you-know-phoenix-air-marker-arrow-has-been-around-1950s",
+      "link": "The story from KJZZ radio"
     },
     {
       "name": "Superstition Mountain Museum",
       "country": "United States",
       "lat": 33.4468,
       "lng": -111.5018,
-      "small": true
+      "small": true,
+      "info": "Old movie-set buildings on the Apache Trail, including the Elvis Memorial Chapel.",
+      "url": "https://superstitionmountainlostdutchmanmuseum.org/",
+      "link": "Official website"
     },
     {
       "name": "Goldfield Ghost Town",
       "country": "United States",
       "lat": 33.457,
       "lng": -111.491,
-      "small": true
+      "small": true,
+      "info": "A rebuilt 1890s mining town. The parking lot looks like dirt from above.",
+      "url": "https://goldfieldghosttown.com/",
+      "link": "Official website"
     },
     {
       "name": "Mormon Flat Bridge",
       "country": "United States",
       "lat": 33.5389,
       "lng": -111.4434,
-      "small": true
+      "small": true,
+      "info": "The first of two one-lane bridges at Canyon Lake. Ride single file.",
+      "url": "https://azdot.gov/adot-blog/canyon-lake-bridge-tiny-bridge-big-history",
+      "link": "History from ADOT"
     },
     {
       "name": "Boulder Creek Bridge",
       "country": "United States",
       "lat": 33.5336,
       "lng": -111.4238,
-      "small": true
+      "small": true,
+      "info": "The second one, opened in 1937. Ride single file.",
+      "url": "https://azdot.gov/adot-blog/boulder-creek-bridge-carrying-traffic-1930s",
+      "link": "History from ADOT"
     },
     {
       "name": "Gold Canyon",
       "country": "United States",
       "lat": 33.3581,
       "lng": -111.4674,
-      "small": true
+      "small": true,
+      "info": "Fill up and stretch before the climb, with the Superstitions behind you.",
+      "url": "https://en.wikipedia.org/wiki/Gold_Canyon,_Arizona",
+      "link": "Wikipedia"
     },
     {
       "name": "World's Smallest Museum",
       "country": "United States",
       "lat": 33.2856,
       "lng": -111.1143,
-      "small": true
+      "small": true,
+      "info": "A free roadside museum about the size of a garden shed. Call ahead for hours.",
+      "url": "https://maps.roadtrippers.com/us/superior-az/attractions/worlds-smallest-museum-superior-az",
+      "link": "Hours and details on Roadtrippers"
     },
     {
       "name": "Superstition Mountains",
       "country": "United States",
       "lat": 33.415,
       "lng": -111.495,
-      "small": true
+      "small": true,
+      "info": "Big views to the east along Superstition Boulevard.",
+      "url": "https://en.wikipedia.org/wiki/Superstition_Mountains",
+      "link": "Wikipedia"
     },
     {
       "name": "Boyce Thompson Arboretum",
       "country": "United States",
       "lat": 33.2809,
       "lng": -111.1582,
-      "small": true
+      "small": true,
+      "info": "A desert garden beside US-60, with restrooms if someone needs a break.",
+      "url": "https://btarboretum.org/",
+      "link": "Official website"
     },
     {
       "name": "Queen Creek Tunnel",
       "country": "United States",
       "lat": 33.3043,
       "lng": -111.0835,
-      "small": true
+      "small": true,
+      "info": "US-60 disappears into the cliff above Superior. Lights on, sunglasses up.",
+      "url": "https://en.wikipedia.org/wiki/Queen_Creek_Tunnel",
+      "link": "Wikipedia"
     },
     {
       "name": "Devil's Canyon",
       "country": "United States",
       "lat": 33.3254,
       "lng": -111.0325,
-      "small": true
+      "small": true,
+      "info": "The road winds through towers of rock. Shown here after a rare snow.",
+      "url": "https://www.arizonahighways.com/archive/issues/chapter/Doc.1379.Chapter.4",
+      "link": "Arizona Highways story"
     },
     {
       "name": "Mesa Temple lights",
       "country": "United States",
       "lat": 33.4152,
       "lng": -111.8236,
-      "small": true
+      "small": true,
+      "info": "Free Christmas lights on the temple grounds, nightly through December 30.",
+      "url": "https://mesatemple.org/",
+      "link": "Mesa Temple Visitors' Center"
     },
     {
       "name": "Ray Mine",
       "country": "United States",
       "lat": 33.1809,
       "lng": -111.0096,
-      "small": true
+      "small": true,
+      "info": "A huge open-pit copper mine beside the highway.",
+      "url": "https://en.wikipedia.org/wiki/Ray_mine",
+      "link": "Wikipedia"
     },
     {
       "name": "Kearny",
       "country": "United States",
       "lat": 33.0589,
       "lng": -110.9058,
-      "small": true
+      "small": true,
+      "info": "A copper railroad town with gas, food, and an old caboose in the park.",
+      "url": "https://www.kearnyaz.gov/",
+      "link": "Town website"
     },
     {
       "name": "Winkelman",
       "country": "United States",
       "lat": 32.9876,
       "lng": -110.7701,
-      "small": true
+      "small": true,
+      "info": "Turn north onto AZ 77. The last mapped gas before Globe.",
+      "url": "https://winkelmanaz.gov/",
+      "link": "Town website"
     },
     {
       "name": "El Capitan Pass",
       "country": "United States",
       "lat": 33.2634,
       "lng": -110.7721,
-      "small": true
+      "small": true,
+      "info": "Picnic shelters and a wide desert view, near 5,000 feet. Parts of the pullout are gravel.",
+      "url": "https://www.hmdb.org/m.asp?m=28045",
+      "link": "The Kit Carson marker"
     },
     {
       "name": "Globe",
       "country": "United States",
       "lat": 33.4062,
       "lng": -110.7928,
-      "small": true
+      "small": true,
+      "info": "Historic Broad Street, in an old copper town.",
+      "url": "https://www.globeaz.gov/",
+      "link": "City website"
     },
     {
       "name": "Miami",
       "country": "United States",
       "lat": 33.3991,
       "lng": -110.871,
-      "small": true
+      "small": true,
+      "info": "Another mining town, with antique shops and an old soda fountain.",
+      "url": "https://miamiaz.gov/",
+      "link": "Town website"
     }
   ],
   "route": false,

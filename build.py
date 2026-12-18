@@ -12,7 +12,7 @@ def stop(s):
         used.append(s["photo"])
         assert (here / "images" / (s["photo"] + ".jpg")).exists(), s["photo"]
     num = f'<span class="num {s["kind"]}">{s["n"]}</span>'
-    text = f'<span class="where">{e(s["where"])}</span><h3>{e(s["name"])}</h3><p>{e(s["text"])}</p>'
+    text = f'<span class="where">{e(s["where"])}</span><h3>{e(s["name"])}</h3><p>{e(s["text"])}</p><p class="more"><a href="{e(s["url"])}" target="_blank" rel="noopener">{e(s["link"])}</a></p>'
     cap = f'<figcaption>{e(s["cap"])}</figcaption>' if s.get("cap") else ""
     if s["photo"]:
         return (f'<article class="stop"><figure><img loading="lazy" src="images/{s["photo"]}.jpg" alt="{e(s.get("cap") or C[s["photo"]]["label"])}">{num}{cap}</figure>'
@@ -72,12 +72,13 @@ body = f'''<nav class="sitenav" aria-label="Page"><div class="in"><a class="bran
 <li><strong>Layers:</strong> December mornings start cool, and the passes can be 15 degrees colder than the valley.</li>
 <li><strong>Canyon Lake:</strong> the recreation sites are closed until February 28, 2027. The road stays open.</li>
 <li><strong>Hours:</strong> small museums and cafes keep short hours, so call first.</li>
+<li><strong>US-60 bridge work:</strong> crews are replacing the Queen Creek Bridge by the tunnel. No closures are planned through early January 2027, but check <a href="https://azdot.gov/projects/southeast-district-projects/queen-creek-and-waterfall-canyon-bridge-projects">the ADOT project page</a>.</li>
 <li><strong>Roads:</strong> check <a href="https://az511.gov">az511.gov</a> the morning you ride.</li></ul></div></section>
 <footer class="closing"><div class="col"><h2>Lights on, sunglasses up.</h2><p>The west end of the Queen Creek Tunnel on US-60, just above Superior.</p><div class="cta"><a href="https://andrewsouth.github.io/travel/">More trips</a></div></div></footer>
 '''
 credit = "; ".join(f'{e(C[n]["label"])}: <a href="{e(C[n]["page"])}">{e(C[n]["artist"])}</a>, {e(C[n]["license"])}' for n in dict.fromkeys(used))
 body += f'<div class="col credits">Photos from Wikimedia Commons, resized or cropped. {credit}. Map tiles by Esri and its data providers; routes from OpenStreetMap contributors. Route lines start at the edge of Gilbert.</div>'
-pins = json.dumps({k: [[s["n"], s["name"], s["text"], s["at"], s["kind"]] for s in v] for k, v in T.items()}, ensure_ascii=False).replace("<", "\\u003c")
+pins = json.dumps({k: [[s["n"], s["name"], s["text"], s["at"], s["kind"], s["url"], s["link"]] for s in v] for k, v in T.items()}, ensure_ascii=False).replace("<", "\\u003c")
 js = '''
 const PINS=%s;
 function ride(id,lines,pins){
@@ -85,7 +86,7 @@ function ride(id,lines,pins){
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Tiles &copy; Esri and its data providers'}).addTo(map);
   const all=L.latLngBounds([]);
   lines.forEach(([pts,color,w])=>{L.polyline(pts,{color:'#fff',weight:w+3,opacity:.8}).addTo(map);all.extend(L.polyline(pts,{color,weight:w}).addTo(map).getBounds())});
-  pins.forEach(([n,name,text,at,kind])=>{const h=document.createElement('div'),b=document.createElement('b');b.textContent=name;h.append(b,document.createElement('br'),text);
+  pins.forEach(([n,name,text,at,kind,url,link])=>{const h=document.createElement('div'),b=document.createElement('b');b.textContent=name;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=link;h.append(b,document.createElement('br'),text,document.createElement('br'),a);
     L.marker(at,{title:name,alt:name,zIndexOffset:kind==='stop'?500:0,icon:L.divIcon({className:'',iconSize:[26,26],html:'<div class="pin '+kind+'">'+n+'</div>'})}).addTo(map).bindPopup(h,{maxWidth:240});all.extend(at)});
   map.fitBounds(all,{padding:[22,22]});
 }
@@ -112,8 +113,16 @@ def thin(pts, tol=0.00015):
     return " ".join("%.5f,%.5f" % tuple(pts[i]) for i in sorted(keep))
 
 main = [s for s in card["stops"] if not s.get("small")]
+for m in main:      # descriptions and links for the atlas pins
+    for s in (s for v in T.values() for s in v):
+        if abs(s["at"][0] - m["lat"]) < .002 and abs(s["at"][1] - m["lng"]) < .002:
+            m.update(info=s["text"], url=s["url"], link=s["link"])
+    if m["name"].startswith("Gilbert"):
+        m.update(info="Both rides start and finish here.", url="https://www.discovergilbert.com/", link="Discover Gilbert")
+    assert m.get("url"), m["name"]
 near = lambda s: any(abs(s["at"][0] - m["lat"]) < .002 and abs(s["at"][1] - m["lng"]) < .002 for m in main)
-card["stops"] = main + [{"name": s["name"], "country": "United States", "lat": s["at"][0], "lng": s["at"][1], "small": True}
+card["stops"] = main + [{"name": s["name"], "country": "United States", "lat": s["at"][0], "lng": s["at"][1], "small": True,
+                         "info": s["text"], "url": s["url"], "link": s["link"]}
                         for v in T.values() for s in v if not near(s)]
 card["paths"] = [{"name": n, "line": thin(p)} for n, p in (
     ("Friday, morning", R["friday"][0]), ("Friday, afternoon", R["friday"][1]),

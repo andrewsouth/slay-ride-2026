@@ -10,7 +10,9 @@
     -111.5383
    ],
    "photo": "marina",
-   "kind": "stop"
+   "kind": "stop",
+   "url": "https://www.fs.usda.gov/r03/tonto/recreation/saguaro-lake",
+   "link": "U.S. Forest Service"
   },
   {
    "n": "2",
@@ -23,7 +25,9 @@
    ],
    "photo": "usery",
    "kind": "stop",
-   "cap": "Usery Mountains and Four Peaks, nearby"
+   "cap": "Usery Mountains and Four Peaks, nearby",
+   "url": "https://www.maricopacountyparks.net/park-locator/usery-mountain-regional-park/",
+   "link": "Usery Mountain park, nearby"
   },
   {
    "n": "3",
@@ -35,7 +39,9 @@
     -111.3895
    ],
    "photo": "tortilla",
-   "kind": "stop"
+   "kind": "stop",
+   "url": "https://www.tortillaflataz.com/",
+   "link": "Official website"
   },
   {
    "n": "4",
@@ -48,7 +54,9 @@
    ],
    "photo": "apachetrail",
    "kind": "stop",
-   "cap": "Near Fish Creek Hill, farther up the trail"
+   "cap": "Near Fish Creek Hill, farther up the trail",
+   "url": "https://en.wikipedia.org/wiki/Apache_Trail",
+   "link": "Apache Trail on Wikipedia"
   },
   {
    "n": "5",
@@ -60,7 +68,9 @@
     -111.4811
    ],
    "photo": "dutchman",
-   "kind": "stop"
+   "kind": "stop",
+   "url": "https://azstateparks.com/lost-dutchman",
+   "link": "Official website"
   },
   {
    "n": "6",
@@ -72,7 +82,9 @@
     -111.665
    ],
    "photo": null,
-   "kind": "stop"
+   "kind": "stop",
+   "url": "https://www.mesaaz.gov/Activities-Culture/Parks-Recreation-and-Community-Facilities/Parks-Facilities/Red-Mountain-Park",
+   "link": "City of Mesa"
   },
   {
    "n": "7",
@@ -84,7 +96,9 @@
     -111.7554
    ],
    "photo": null,
-   "kind": "stop"
+   "kind": "stop",
+   "url": "https://monolithicdome.com/living-word-bible-church",
+   "link": "Monolithic Dome Institute"
   }
  ],
  "fridaySee": [
@@ -98,7 +112,9 @@
     -111.7372
    ],
    "photo": "b17",
-   "kind": "see"
+   "kind": "see",
+   "url": "https://www.azcaf.org/",
+   "link": "Official website"
   },
   {
    "n": "B",
@@ -110,7 +126,9 @@
     -111.67
    ],
    "photo": "saltriver",
-   "kind": "see"
+   "kind": "see",
+   "url": "https://www.fs.usda.gov/r03/tonto/recreation/mesa-ranger-district",
+   "link": "U.S. Forest Service"
   },
   {
    "n": "C",
@@ -122,7 +140,9 @@
     -111.6295
    ],
    "photo": "phoenix",
-   "kind": "see"
+   "kind": "see",
+   "url": "https://www.kjzz.org/2014-04-11/content-25464-did-you-know-phoenix-air-marker-arrow-has-been-around-1950s",
+   "link": "The story from KJZZ radio"
   },
   {
    "n": "D",
@@ -134,7 +154,9 @@
     -111.5018
    ],
    "photo": "museumelvis",
-   "kind": "see"
+   "kind": "see",
+   "url": "https://superstitionmountainlostdutchmanmuseum.org/",
+   "link": "Official website"
   },
   {
    "n": "E",
@@ -146,7 +168,9 @@
     -111.491
    ],
    "photo": "goldfield",
-   "kind": "see"
+   "kind": "see",
+   "url": "https://goldfieldghosttown.com/",
+   "link": "Official website"
   },
   {
    "n": "F",
@@ -158,7 +182,9 @@
     -111.4434
    ],
    "photo": "bridge1",
-   "kind": "see"
+   "kind": "see",
+   "url": "https://azdot.gov/adot-blog/canyon-lake-bridge-tiny-bridge-big-history",
+   "link": "History from ADOT"
   },
   {
    "n": "G",
@@ -170,7 +196,9 @@
     -111.4238
    ],
    "photo": "bridge2",
-   "kind": "see"
+   "kind": "see",
+   "url": "https://azdot.gov/adot-blog/boulder-creek-bridge-carrying-traffic-1930s",
+   "link": "History from ADOT"
   }
  ],
  "saturdayStops": [
@@ -185,7 +213,9 @@
    ],
    "photo": "goldcanyon",
    "kind": "stop",
-   "cap": "Superstition foothills at Gold Canyon"
+   "cap": "Superstition foothills at Gold Canyon",
+   "url": "https://en.wikipedia.org/wiki/Gold_Canyon,_Arizona",
+   "link": "Wikipedia"
   },
   {
    "n": "2",
@@ -197,7 +227,9 @@
     -111.1143
    ],
    "photo": "smallest",
-   "kind": "stop"
+   "kind": "stop",
+   "url": "https://maps.roadtrippers.com/us/superior-az/attractions/worlds-smallest-museum-superior-az",
+   "link": "Hours and details on Roadtrippers"
   },
   {
    "n": "3",
@@ -209,7 +241,9 @@
     -110.9403
    ],
    "photo": null,
-   "kind": "stop"
+   "kind": "stop",
+   "url": "https://capstonecopper.com/operations/pinto-valley/",
+   "link": "The mine, from Capstone Copper"
   },
   {
    "n": "4",
@@ -221,7 +255,9 @@
     -111.0973
    ],
    "photo": "superior",
-   "kind": "stop"
+   "kind": "stop",
+   "url": "https://superiorarizonachamber.org/",
+   "link": "Superior Chamber of Commerce"
   }
  ],
  "saturdaySee": [
@@ -235,7 +271,9 @@
     -111.495
    ],
    "photo": "superstitions",
-   "kind": "see"
+   "kind": "see",
+   "url": "https://en.wikipedia.org/wiki/Superstition_Mountains",
+   "link": "Wikipedia"
   },
   {
    "n": "B",
@@ -247,7 +285,9 @@
     -111.1582
    ],
    "photo": "arboretum",
-   "kind": "see"
+   "kind": "see",
+   "url": "https://btarboretum.org/",
+   "link": "Official website"
   },
   {
    "n": "C",
@@ -259,7 +299,9 @@
     -111.0835
    ],
    "photo": "tunnel",
-   "kind": "see"
+   "kind": "see",
+   "url": "https://en.wikipedia.org/wiki/Queen_Creek_Tunnel",
+   "link": "Wikipedia"
   },
   {
    "n": "D",
@@ -271,19 +313,23 @@
     -111.0325
    ],
    "photo": "devils",
-   "kind": "see"
+   "kind": "see",
+   "url": "https://www.arizonahighways.com/archive/issues/chapter/Doc.1379.Chapter.4",
+   "link": "Arizona Highways story"
   },
   {
    "n": "E",
    "name": "Mesa Temple lights",
    "where": "Evening",
-   "text": "The Christmas lights on the temple grounds are a good end to the weekend.",
+   "text": "Free Christmas lights on the temple grounds, nightly through December 30.",
    "at": [
     33.4152,
     -111.8236
    ],
    "photo": "temple",
-   "kind": "see"
+   "kind": "see",
+   "url": "https://mesatemple.org/",
+   "link": "Mesa Temple Visitors' Center"
   }
  ],
  "loopStops": [
@@ -297,7 +343,9 @@
     -111.0096
    ],
    "photo": "ray",
-   "kind": "loop"
+   "kind": "loop",
+   "url": "https://en.wikipedia.org/wiki/Ray_mine",
+   "link": "Wikipedia"
   },
   {
    "n": "b",
@@ -309,7 +357,9 @@
     -110.9058
    ],
    "photo": "kearny",
-   "kind": "loop"
+   "kind": "loop",
+   "url": "https://www.kearnyaz.gov/",
+   "link": "Town website"
   },
   {
    "n": "c",
@@ -322,7 +372,9 @@
    ],
    "photo": "smelter",
    "kind": "loop",
-   "cap": "The smelter stack in nearby Hayden"
+   "cap": "The smelter stack in nearby Hayden",
+   "url": "https://winkelmanaz.gov/",
+   "link": "Town website"
   },
   {
    "n": "d",
@@ -334,7 +386,9 @@
     -110.7721
    ],
    "photo": "elcapitan",
-   "kind": "loop"
+   "kind": "loop",
+   "url": "https://www.hmdb.org/m.asp?m=28045",
+   "link": "The Kit Carson marker"
   },
   {
    "n": "e",
@@ -346,7 +400,9 @@
     -110.7928
    ],
    "photo": "globe",
-   "kind": "loop"
+   "kind": "loop",
+   "url": "https://www.globeaz.gov/",
+   "link": "City website"
   },
   {
    "n": "f",
@@ -358,7 +414,9 @@
     -110.871
    ],
    "photo": "miami",
-   "kind": "loop"
+   "kind": "loop",
+   "url": "https://miamiaz.gov/",
+   "link": "Town website"
   }
  ]
 }
